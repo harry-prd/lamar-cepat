@@ -19,8 +19,10 @@
       background: #ffffff;
       color: #0f172a;
       box-sizing: border-box;
-      font-size: 10.2pt;
-      line-height: 1.46;
+      font-size: 10pt;
+      line-height: 1.44;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .avoid-break {
@@ -28,14 +30,25 @@
       page-break-inside: avoid;
     }
 
-    .pdf-export-mode .a4-sheet {
-      transform: none !important;
-      box-shadow: none !important;
-      width: 210mm !important;
+    .pdf-export-sheet {
+      width: 794px !important;
+      max-width: 794px !important;
       min-height: auto !important;
-      padding: 15mm 18mm !important;
-      font-size: 9.8pt !important;
-      line-height: 1.4 !important;
+      height: auto !important;
+      transform: none !important;
+      transform-origin: top left !important;
+      box-shadow: none !important;
+      margin: 0 !important;
+      padding: 12mm 15mm !important;
+      font-size: 9.4pt !important;
+      line-height: 1.38 !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    .pdf-export-sheet .doc-section-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
   </style>
 </head>
@@ -324,30 +337,30 @@
         <div id="scaleWrapper" class="relative">
           <div id="a4Sheet" class="a4-sheet shadow-md p-[14mm_17mm] origin-top-left">
             <!-- Letter View -->
-            <div id="letterDoc">
-              <div class="text-right text-slate-700 mb-3">
+            <div id="letterDoc" class="doc-view">
+              <div class="doc-section-block text-right text-slate-700 mb-3">
                 <span id="outCityDate"></span>
               </div>
 
-              <div class="grid grid-cols-[85px_1fr] gap-y-0.5 text-slate-800 mb-3.5">
+              <div class="doc-section-block grid grid-cols-[88px_1fr] gap-y-0.5 text-slate-800 mb-3.5">
                 <span class="font-medium">Perihal</span>
                 <span>: Lamaran Pekerjaan — <strong id="outSubjectPos"></strong></span>
                 <span class="font-medium">Lampiran</span>
                 <span>: <span id="outLampiranCount"></span></span>
               </div>
 
-              <div class="mb-3.5 text-slate-800">
+              <div class="doc-section-block mb-3.5 text-slate-800">
                 <div>Kepada Yth.,</div>
                 <div class="font-semibold">HRD / Bapak/Ibu Pimpinan</div>
                 <div class="font-semibold" id="outCompany"></div>
                 <div id="outCompanyAddress" class="text-slate-700"></div>
               </div>
 
-              <p class="mb-2.5 text-slate-800">Dengan hormat,</p>
+              <p class="doc-section-block mb-2.5 text-slate-800">Dengan hormat,</p>
 
-              <p id="outOpeningPara" class="mb-2.5 text-justify text-slate-800"></p>
+              <p id="outOpeningPara" class="doc-section-block mb-2.5 text-justify text-slate-800"></p>
 
-              <div class="grid grid-cols-[145px_1fr] gap-y-1 gap-x-2 mb-3 text-slate-800">
+              <div class="doc-section-block grid grid-cols-[148px_1fr] gap-y-1 gap-x-2 mb-3 text-slate-800">
                 <span>Nama Lengkap</span>
                 <span>: <strong id="outName"></strong></span>
                 <span>Pendidikan Terakhir</span>
@@ -362,14 +375,14 @@
                 <span>: <span id="outPortfolio"></span></span>
               </div>
 
-              <p id="outBodyPara" class="mb-2.5 text-justify text-slate-800"></p>
+              <p id="outBodyPara" class="doc-section-block mb-2.5 text-justify text-slate-800"></p>
 
-              <div class="mb-2.5 text-slate-800">
+              <div class="doc-section-block mb-2.5 text-slate-800">
                 <div class="mb-1">Sebagai bahan pertimbangan Bapak/Ibu, bersama surat ini turut saya lampirkan:</div>
                 <ol id="outAttachmentsList" class="list-decimal list-inside space-y-0.5 pl-1"></ol>
               </div>
 
-              <div class="avoid-break mt-3 text-slate-800">
+              <div class="doc-section-block avoid-break mt-3 text-slate-800">
                 <p class="mb-4 text-justify">
                   Demikian surat lamaran kerja ini saya sampaikan. Besar harapan saya untuk dapat diberikan kesempatan mengikuti proses lebih lanjut. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya mengucapkan terima kasih.
                 </p>
@@ -384,35 +397,35 @@
             </div>
 
             <!-- CV View -->
-            <div id="cvDoc" class="hidden space-y-4">
-              <div class="border-b-2 border-slate-800 pb-2.5">
+            <div id="cvDoc" class="doc-view hidden space-y-4">
+              <div class="doc-section-block border-b-2 border-slate-800 pb-2.5">
                 <h2 id="cvName" class="text-xl font-bold text-slate-900 uppercase tracking-wide"></h2>
                 <p id="cvTargetRole" class="text-xs font-semibold text-blue-700 mt-0.5"></p>
                 <div id="cvContactLine" class="text-xs text-slate-600 mt-1 flex flex-wrap gap-x-3 gap-y-0.5"></div>
               </div>
 
-              <div>
+              <div class="doc-section-block">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">
                   Ringkasan Profesional
                 </h3>
                 <p id="cvSummary" class="text-justify text-slate-800"></p>
               </div>
 
-              <div>
+              <div class="doc-section-block">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">
                   Pengalaman & Aktivitas
                 </h3>
                 <div id="cvExperience" class="whitespace-pre-line text-slate-800"></div>
               </div>
 
-              <div class="avoid-break">
+              <div class="doc-section-block avoid-break">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">
                   Pendidikan
                 </h3>
                 <p id="cvEducation" class="text-slate-800"></p>
               </div>
 
-              <div class="avoid-break">
+              <div class="doc-section-block avoid-break">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-1.5">
                   Keahlian
                 </h3>
@@ -426,7 +439,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'lamarcepat_v3_state';
+    const STORAGE_KEY = 'lamarcepat_v4_state';
     const BASE_WIDTH_PX = 793.7; // 210mm at 96dpi
     const BASE_HEIGHT_PX = 1122.5; // 297mm at 96dpi
 
@@ -863,42 +876,66 @@
       }
     });
 
-    // Direct A4 PDF Download
+    // Direct A4 PDF Download (Applies equally to Surat Lamaran & CV ATS-Friendly)
     document.getElementById('btnDownloadPdf').addEventListener('click', async () => {
       const btn = document.getElementById('btnDownloadPdf');
       const labelEl = document.getElementById('downloadPdfLabel');
-      const sheet = document.getElementById('a4Sheet');
-      const prevTransform = sheet.style.transform;
+      const isCv = state.activeDoc === 'cv';
+      const activeDocEl = isCv
+        ? document.getElementById('cvDoc')
+        : document.getElementById('letterDoc');
 
       btn.disabled = true;
       labelEl.textContent = 'Menyiapkan PDF...';
-      document.body.classList.add('pdf-export-mode');
-      sheet.style.transform = 'none';
+
+      const exportHost = document.createElement('div');
+      exportHost.style.position = 'fixed';
+      exportHost.style.left = '-10000px';
+      exportHost.style.top = '0';
+      exportHost.style.width = '794px';
+      exportHost.style.background = '#ffffff';
+      exportHost.style.zIndex = '-1';
+
+      const pdfSheet = document.createElement('div');
+      pdfSheet.className = 'a4-sheet pdf-export-sheet';
+
+      const docClone = activeDocEl.cloneNode(true);
+      docClone.classList.remove('hidden');
+      if (isCv) {
+        docClone.classList.add('space-y-3');
+      }
+
+      pdfSheet.appendChild(docClone);
+      exportHost.appendChild(pdfSheet);
+      document.body.appendChild(exportHost);
 
       const filename = getPdfFileName();
       const opt = {
-        margin: [8, 8, 8, 8],
+        margin: [6, 6, 6, 6],
         filename,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
           scale: 2,
           useCORS: true,
+          scrollX: 0,
           scrollY: 0,
-          windowWidth: BASE_WIDTH_PX
+          width: 794,
+          windowWidth: 794
         },
         jsPDF: {
           unit: 'mm',
           format: 'a4',
           orientation: 'portrait'
         },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        pagebreak: { mode: ['css', 'legacy'] }
       };
 
       try {
-        await html2pdf().set(opt).from(sheet).save();
+        await html2pdf().set(opt).from(pdfSheet).save();
       } finally {
-        document.body.classList.remove('pdf-export-mode');
-        sheet.style.transform = prevTransform;
+        if (exportHost.parentNode) {
+          exportHost.parentNode.removeChild(exportHost);
+        }
         btn.disabled = false;
         labelEl.textContent = 'Download PDF (A4)';
       }
