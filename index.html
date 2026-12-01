@@ -33,15 +33,16 @@
     .pdf-export-sheet {
       width: 794px !important;
       max-width: 794px !important;
+      min-width: 794px !important;
       min-height: auto !important;
       height: auto !important;
       transform: none !important;
       transform-origin: top left !important;
       box-shadow: none !important;
       margin: 0 !important;
-      padding: 12mm 15mm !important;
-      font-size: 9.4pt !important;
-      line-height: 1.38 !important;
+      padding: 4mm 6mm !important;
+      font-size: 9.6pt !important;
+      line-height: 1.4 !important;
       background: #ffffff !important;
       color: #0f172a !important;
     }
@@ -335,7 +336,7 @@
       <!-- Responsive Zoom Wrapper -->
       <div id="previewViewport" class="w-full overflow-x-auto bg-slate-200/70 rounded-xl p-3 sm:p-5 flex justify-center">
         <div id="scaleWrapper" class="relative">
-          <div id="a4Sheet" class="a4-sheet shadow-md p-[14mm_17mm] origin-top-left">
+          <div id="a4Sheet" class="a4-sheet shadow-md p-[15mm_16mm] origin-top-left">
             <!-- Letter View -->
             <div id="letterDoc" class="doc-view">
               <div class="doc-section-block text-right text-slate-700 mb-3">
@@ -379,7 +380,7 @@
 
               <div class="doc-section-block mb-2.5 text-slate-800">
                 <div class="mb-1">Sebagai bahan pertimbangan Bapak/Ibu, bersama surat ini turut saya lampirkan:</div>
-                <ol id="outAttachmentsList" class="list-decimal list-inside space-y-0.5 pl-1"></ol>
+                <div id="outAttachmentsList" class="space-y-0.5"></div>
               </div>
 
               <div class="doc-section-block avoid-break mt-3 text-slate-800">
@@ -439,7 +440,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'lamarcepat_v4_state';
+    const STORAGE_KEY = 'lamarcepat_v5_state';
     const BASE_WIDTH_PX = 793.7; // 210mm at 96dpi
     const BASE_HEIGHT_PX = 1122.5; // 297mm at 96dpi
 
@@ -630,17 +631,16 @@
 
       const listEl = document.getElementById('outAttachmentsList');
       listEl.innerHTML = '';
-      if (state.attachments.length === 0) {
-        const li = document.createElement('li');
-        li.textContent = 'Curriculum Vitae (CV) Terbaru';
-        listEl.appendChild(li);
-      } else {
-        state.attachments.forEach((item) => {
-          const li = document.createElement('li');
-          li.textContent = item;
-          listEl.appendChild(li);
-        });
-      }
+      const itemsToRender = state.attachments.length === 0
+        ? ['Curriculum Vitae (CV) Terbaru']
+        : state.attachments;
+
+      itemsToRender.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-2 text-slate-800';
+        row.innerHTML = `<span class="w-5 shrink-0">${idx + 1}.</span><span class="flex-1">${escapeHtml(item)}</span>`;
+        listEl.appendChild(row);
+      });
 
       document.getElementById('outSignName').textContent = name;
 
@@ -876,7 +876,7 @@
       }
     });
 
-    // Direct A4 PDF Download (Applies equally to Surat Lamaran & CV ATS-Friendly)
+    // Direct A4 PDF Download with Equal Symmetric Margins
     document.getElementById('btnDownloadPdf').addEventListener('click', async () => {
       const btn = document.getElementById('btnDownloadPdf');
       const labelEl = document.getElementById('downloadPdfLabel');
@@ -890,9 +890,11 @@
 
       const exportHost = document.createElement('div');
       exportHost.style.position = 'fixed';
-      exportHost.style.left = '-10000px';
+      exportHost.style.left = '-20000px';
       exportHost.style.top = '0';
       exportHost.style.width = '794px';
+      exportHost.style.minWidth = '794px';
+      exportHost.style.maxWidth = '794px';
       exportHost.style.background = '#ffffff';
       exportHost.style.zIndex = '-1';
 
@@ -911,7 +913,7 @@
 
       const filename = getPdfFileName();
       const opt = {
-        margin: [6, 6, 6, 6],
+        margin: [14, 14, 14, 14],
         filename,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
@@ -919,6 +921,8 @@
           useCORS: true,
           scrollX: 0,
           scrollY: 0,
+          x: 0,
+          y: 0,
           width: 794,
           windowWidth: 794
         },
