@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LamarCepat — Pembuat Surat Lamaran Kerja & CV ATS-Friendly + Kirim Gmail</title>
+    <title>LamarCepat — Pembuat Surat Lamaran Kerja & CV ATS-Friendly</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -73,7 +73,7 @@
             background: #94a3b8;
         }
 
-        /* Toast notification animation */
+        /* Animasi Toast Notifikasi */
         @keyframes slideUp {
             from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
@@ -82,7 +82,7 @@
             animation: slideUp 0.25s ease-out forwards;
         }
 
-        /* ATURAN CETAK / SIMPAN PDF (@media print) */
+        /* Aturan Cetak / Simpan PDF (@media print) */
         @media print {
             @page {
                 size: A4 portrait;
@@ -93,7 +93,7 @@
                 margin: 0 !important;
                 padding: 0 !important;
             }
-            .no-print, header, #editor-panel, #preview-toolbar, #zoom-toolbar, #gmail-section, #toast-container {
+            .no-print, header, #editor-panel, #preview-toolbar, #zoom-toolbar, #email-section, #toast-container, footer {
                 display: none !important;
             }
             #main-layout, #preview-panel, #preview-outer-card, .preview-stage, .paper-scale-box {
@@ -128,41 +128,41 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container -->
+    <!-- Container Toast Notifikasi -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Header / Navbar -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center shadow-sm shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                     </svg>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h1 class="font-display font-bold text-lg text-slate-900 leading-tight">LamarCepat</h1>
-                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                            ATS & Gmail Ready
+                        <h1 class="font-display font-bold text-lg text-slate-900 leading-tight truncate">LamarCepat</h1>
+                        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                            ATS & Email Ready
                         </span>
                     </div>
-                    <p class="text-xs text-slate-500 hidden sm:block">Buat Surat Lamaran & CV otomatis, simpan PDF, dan kirim ke HRD dalam 1 klik</p>
+                    <p class="text-xs text-slate-500 hidden sm:block truncate">Buat Surat Lamaran & CV otomatis, simpan PDF, dan buka aplikasi email di HP</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <span id="autosave-status" class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-400 mr-2">
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="autosave-status" class="hidden xl:inline-flex items-center gap-1.5 text-xs text-slate-400 mr-2">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tersimpan otomatis
                 </span>
                 <button type="button" onclick="loadSampleData()" class="px-3 py-2 text-xs sm:text-sm font-medium text-navy-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                     <span>Isi Contoh Data</span>
                 </button>
                 <button type="button" onclick="confirmReset()" class="px-3 py-2 text-xs sm:text-sm font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition flex items-center gap-1.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                     </svg>
                     <span class="hidden sm:inline">Reset</span>
@@ -171,8 +171,8 @@
         </div>
     </header>
 
-    <!-- Custom Modal Konfirmasi Reset (Pengganti confirm()) -->
-    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4 no-print">
+    <!-- Modal Konfirmasi Reset -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
             <h3 class="font-display font-bold text-lg text-slate-900">Reset Semua Data Form?</h3>
             <p class="text-sm text-slate-600 mt-2">Semua data yang telah Anda ketik di form lamaran kerja dan CV akan dikosongkan. Tindakan ini tidak dapat dibatalkan.</p>
@@ -183,17 +183,17 @@
         </div>
     </div>
 
-    <!-- Main 2-Column Workspace -->
+    <!-- Workspace Utama 2 Kolom -->
     <main id="main-layout" class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- KOLOM KIRI: Panel Form Input & Tab Navigasi (5 kolom di desktop) -->
-        <section id="editor-panel" class="lg:col-span-5 flex flex-col gap-5 no-print">
+        <!-- KOLOM KIRI: Panel Form Input & Kirim Email -->
+        <section id="editor-panel" class="lg:col-span-5 flex flex-col gap-5 min-w-0 no-print">
 
             <!-- Card Form Input Bertab -->
             <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
                 <!-- Navigasi 4 Tab -->
                 <div class="grid grid-cols-4 border-b border-slate-200 bg-slate-50/80 p-1.5 gap-1">
-                    <button type="button" data-tab="tab-lowongan" onclick="switchTab('tab-lowongan')" class="tab-btn active-tab flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-semibold transition bg-white text-navy-900 shadow-xs border border-slate-200/80">
+                    <button type="button" data-tab="tab-lowongan" onclick="switchTab('tab-lowongan')" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs font-semibold transition bg-white text-navy-900 shadow-xs border border-slate-200/80">
                         <span class="w-5 h-5 rounded-full bg-navy-900 text-white text-[11px] flex items-center justify-center shrink-0">1</span>
                         <span class="truncate">Lowongan</span>
                     </button>
@@ -218,7 +218,7 @@
                     <div id="tab-lowongan" class="tab-content space-y-4">
                         <div class="border-b border-slate-100 pb-3">
                             <h2 class="font-display font-bold text-base text-slate-900">1. Informasi Lowongan & Tujuan HRD</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Isi detail perusahaan dan posisi agar surat lamaran serta subjek Gmail terisi otomatis.</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Isi detail perusahaan dan posisi agar surat lamaran serta subjek email terisi otomatis.</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -365,7 +365,7 @@
                             <p class="text-xs text-slate-500 mt-0.5">Tambahkan pengalaman kerja/magang, pendidikan, serta skill relevan untuk lolos seleksi ATS.</p>
                         </div>
 
-                        <!-- Pengalaman Kerja / Magang / Organisasi -->
+                        <!-- Pengalaman Kerja / Magang -->
                         <div>
                             <div class="flex items-center justify-between mb-2.5">
                                 <label class="text-xs font-bold uppercase tracking-wider text-navy-900">Pengalaman Kerja / Magang</label>
@@ -391,7 +391,7 @@
                         <div class="pt-2 border-t border-slate-100">
                             <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Keahlian / Skills (Hard & Soft Skills)</label>
                             <div class="flex gap-2">
-                                <input type="text" id="skillInput" placeholder="Ketik keahlian lalu tekan Enter (misal: Microsoft Excel, Python, Public Speaking)" class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 outline-none transition">
+                                <input type="text" id="skillInput" placeholder="Ketik keahlian lalu tekan Enter (misal: Microsoft Excel, Python)" class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 outline-none transition">
                                 <button type="button" onclick="addSkillFromInput()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold rounded-xl transition">Tambah</button>
                             </div>
                             <div id="skills-container" class="flex flex-wrap gap-2 mt-3"></div>
@@ -417,9 +417,7 @@
 
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Checklist Berkas Lampiran</label>
-                            <div id="attachments-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                <!-- Di-render lewat JS -->
-                            </div>
+                            <div id="attachments-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                         </div>
 
                         <div>
@@ -439,15 +437,14 @@
                                 </button>
                             </div>
                             <textarea id="kalimatPenutupCustom" rows="4" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 outline-none transition leading-relaxed"></textarea>
-                            <p class="text-[11px] text-slate-500">Secara default menggunakan kalimat penutup netral dan sopan yang cocok untuk semua jenis perusahaan maupun instansi.</p>
                         </div>
 
                         <div class="pt-3 flex justify-between">
                             <button type="button" onclick="switchTab('tab-riwayat')" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition">
                                 &larr; Kembali
                             </button>
-                            <a href="#gmail-section" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
-                                <span>Siap Kirim ke Gmail</span>
+                            <a href="#email-section" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                <span>Siap Kirim Email</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                             </a>
                         </div>
@@ -456,72 +453,83 @@
                 </div>
             </div>
 
-            <!-- PANEL KHUSUS: KIRIM LANGSUNG KE GMAIL -->
-            <div id="gmail-section" class="bg-white rounded-2xl border-2 border-navy-900/15 shadow-sm p-5 sm:p-6 space-y-4">
+            <!-- PANEL KIRIM EMAIL: PRIORITAS APLIKASI EMAIL DI HP (mailto:) + SALIN CEPAT + GMAIL WEB -->
+            <div id="email-section" class="bg-white rounded-2xl border-2 border-navy-900/15 shadow-sm p-5 sm:p-6 space-y-4">
                 <div class="flex items-start justify-between gap-3">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-100 flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5 text-red-600" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                             </svg>
                         </div>
                         <div>
-                            <h3 class="font-display font-bold text-base text-slate-900">Kirim Langsung ke Gmail HRD</h3>
-                            <p class="text-xs text-slate-500">Buka jendela tulis email Gmail dengan tujuan, subjek, & badan surat terisi otomatis.</p>
+                            <h3 class="font-display font-bold text-base text-slate-900">Buka & Kirim via Aplikasi Email</h3>
+                            <p class="text-xs text-slate-500">Memicu aplikasi email / Gmail bawaan HP lewat <code class="text-slate-700">mailto:</code> dengan draf ringkas.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Ringkasan Field Gmail -->
-                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-2.5 text-xs">
+                <!-- Ringkasan Field Email + Tombol Salin Subjek & Badan Email -->
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80 space-y-3 text-xs">
                     <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
                         <span class="font-semibold text-slate-500 w-20 shrink-0">Kepada:</span>
-                        <input type="email" id="gmailToQuick" placeholder="Email HRD (otomatis sinkron dengan Tab 1)" class="flex-1 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-800 font-medium focus:border-navy-800 outline-none">
+                        <input type="email" id="emailToQuick" placeholder="Email HRD (otomatis sinkron dengan Tab 1)" class="flex-1 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-800 font-medium focus:border-navy-800 outline-none">
                     </div>
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                        <span class="font-semibold text-slate-500 w-20 shrink-0">Subjek:</span>
-                        <input type="text" id="gmailSubjectQuick" placeholder="Subjek email lamaran" class="flex-1 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-800 font-medium focus:border-navy-800 outline-none">
-                    </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-semibold text-slate-500">Preview Badan Email:</span>
-                            <button type="button" onclick="copyEmailBody()" class="text-navy-900 hover:underline font-semibold flex items-center gap-1">
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-slate-500">Subjek Email:</span>
+                            <button type="button" onclick="copyEmailSubject()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-navy-900 font-semibold flex items-center gap-1 transition">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                Salin Teks Badan Email
+                                <span>Salin Subjek</span>
                             </button>
                         </div>
-                        <pre id="gmail-body-preview" class="bg-white p-2.5 rounded-lg border border-slate-200 text-[11px] text-slate-600 font-sans whitespace-pre-wrap max-h-28 overflow-y-auto leading-relaxed"></pre>
+                        <input type="text" id="emailSubjectQuick" placeholder="Subjek email lamaran" class="w-full bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-800 font-medium focus:border-navy-800 outline-none">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-slate-500">Draf Badan Email (Ringkas untuk HP):</span>
+                            <button type="button" onclick="copyEmailBody()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-navy-900 font-semibold flex items-center gap-1 transition">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                <span>Salin Isi Email</span>
+                            </button>
+                        </div>
+                        <pre id="email-body-preview" class="bg-white p-2.5 rounded-lg border border-slate-200 text-[11px] text-slate-700 font-sans whitespace-pre-wrap max-h-32 overflow-y-auto leading-relaxed"></pre>
                     </div>
                 </div>
 
-                <!-- Pengingat Lampiran PDF -->
+                <!-- Pengingat Melampirkan File PDF -->
                 <div class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs leading-relaxed">
                     <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
                     </svg>
                     <div>
-                        <strong>Tips Penting Sebelum Mengirim:</strong> Demi keamanan browser, halaman web tidak dapat melampirkan file secara otomatis ke Gmail. Simpan dulu <strong>CV ATS (PDF)</strong> & <strong>Surat Lamaran (PDF)</strong> melalui tombol cetak di kanan, lalu klik tombol Gmail di bawah dan lampirkan file PDF tersebut sebelum menekan <em>Send</em>.
+                        <strong>Wajib Lampirkan File PDF:</strong> Browser web tidak dapat melampirkan file secara otomatis. Simpan dulu <strong>Surat Lamaran (PDF)</strong> dan <strong>CV ATS (PDF)</strong> lewat tombol cetak di kanan, lalu lampirkan file PDF tersebut di aplikasi email sebelum mengirim. Jika draf di HP tidak terisi penuh, gunakan tombol <strong>Salin Subjek</strong> & <strong>Salin Isi Email</strong> lalu tempel (<em>paste</em>).
                     </div>
                 </div>
 
-                <!-- Tombol Aksi Utama Gmail & Mailto -->
-                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                    <button type="button" onclick="openGmailCompose()" class="flex-1 py-3 px-4 bg-red-600 hover:bg-red-700 active:scale-[0.99] text-white font-display font-bold text-sm rounded-xl shadow-md shadow-red-600/20 transition flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                <!-- Tombol Utama Buka Aplikasi Email (mailto:) + Opsi Gmail Web -->
+                <div class="flex flex-col gap-2.5 pt-1">
+                    <button type="button" onclick="openMobileEmailApp()" class="w-full py-3 px-4 bg-navy-900 hover:bg-navy-800 active:scale-[0.99] text-white font-display font-bold text-sm rounded-xl shadow-md shadow-navy-900/20 transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
                         </svg>
-                        <span>Buka & Kirim via Gmail</span>
+                        <span>Buka & Kirim via Aplikasi Email</span>
                     </button>
-                    <button type="button" onclick="openDefaultMailApp()" title="Buka di aplikasi email default perangkat (Outlook, Apple Mail, dll)" class="py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm rounded-xl transition flex items-center justify-center gap-1.5">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        <span>Aplikasi Email Default</span>
+
+                    <button type="button" onclick="openGmailWebFallback()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition flex items-center justify-center gap-1.5">
+                        <span>Buka Gmail di Browser Web (Opsional)</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
                     </button>
                 </div>
             </div>
 
         </section>
 
-        <!-- KOLOM KANAN: Live Preview Dokumen A4 Realistis + Kontrol Zoom (7 kolom di desktop) -->
+        <!-- KOLOM KANAN: Live Preview Dokumen A4 + Kontrol Zoom (40% - 120% + Auto Fit) -->
         <section id="preview-panel" class="lg:col-span-7 flex flex-col gap-3.5 min-w-0">
 
             <!-- Toolbar Kontrol Dokumen & Simpan PDF -->
@@ -551,27 +559,27 @@
                 </div>
             </div>
 
-            <!-- Toolbar Kontrol Zoom Responsif -->
+            <!-- Toolbar Kontrol Zoom Responsif (40% - 120% + Auto Fit) -->
             <div id="zoom-toolbar" class="bg-white rounded-xl border border-slate-200 px-3.5 py-2 shadow-xs flex flex-wrap items-center justify-between gap-2 no-print">
                 <div class="flex items-center gap-1.5 text-xs text-slate-600">
-                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
                     </svg>
-                    <span class="font-semibold text-slate-700">Skala Kertas A4:</span>
+                    <span class="font-semibold text-slate-700">Zoom A4 (40%–120%):</span>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5">
-                    <!-- Zoom Out -->
+                    <!-- Zoom Out (-10%) -->
                     <button type="button" onclick="stepZoom(-0.1)" title="Perkecil Tampilan (-10%)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center transition">
                         &minus;
                     </button>
 
-                    <!-- Persentase Saat Ini -->
+                    <!-- Label Persentase -->
                     <span id="zoom-percentage-label" class="min-w-[54px] text-center text-xs font-bold text-navy-900 bg-slate-50 border border-slate-200 rounded-lg py-1.5 px-2">
                         100%
                     </span>
 
-                    <!-- Zoom In -->
+                    <!-- Zoom In (+10%) -->
                     <button type="button" onclick="stepZoom(0.1)" title="Perbesar Tampilan (+10%)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm flex items-center justify-center transition">
                         +
                     </button>
@@ -582,14 +590,14 @@
                     <button type="button" onclick="setManualZoom(0.5)" class="hidden sm:inline-flex px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                         50%
                     </button>
-                    <button type="button" onclick="setManualZoom(0.75)" class="hidden sm:inline-flex px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                        75%
+                    <button type="button" onclick="setManualZoom(0.8)" class="hidden sm:inline-flex px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                        80%
                     </button>
                     <button type="button" onclick="setManualZoom(1.0)" class="hidden sm:inline-flex px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                         100%
                     </button>
 
-                    <!-- Auto Fit Button -->
+                    <!-- Auto Fit -->
                     <button type="button" id="btn-auto-fit" onclick="enableAutoFit()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-navy-900 text-white hover:bg-navy-800 transition flex items-center gap-1 shadow-xs">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
@@ -606,12 +614,10 @@
 
                         <!-- DOKUMEN 1: SURAT LAMARAN KERJA (A4) -->
                         <article id="doc-surat" class="a4-paper print-target-active text-[11pt] leading-[1.6] text-slate-900">
-                            <!-- Tempat & Tanggal Surat -->
                             <div class="text-right mb-6">
                                 <p id="prev-surat-tempat-tanggal">Bandung, 1 Desember 2026</p>
                             </div>
 
-                            <!-- Perihal & Lampiran -->
                             <div class="mb-6 space-y-1">
                                 <table class="text-[11pt]">
                                     <tr>
@@ -627,7 +633,6 @@
                                 </table>
                             </div>
 
-                            <!-- Tujuan Surat -->
                             <div class="mb-6">
                                 <p>Kepada Yth.,</p>
                                 <p class="font-semibold">HRD / Bapak/Ibu Pimpinan</p>
@@ -635,17 +640,14 @@
                                 <p id="prev-surat-alamat-perusahaan" class="text-slate-700 max-w-md">[Alamat Perusahaan]</p>
                             </div>
 
-                            <!-- Salam Pembuka -->
                             <div class="mb-4">
                                 <p>Dengan hormat,</p>
                             </div>
 
-                            <!-- Paragraf Pembuka Dinamis -->
                             <div class="mb-4 text-justify">
                                 <p id="prev-surat-pembuka"></p>
                             </div>
 
-                            <!-- Biodata Singkat Pelamar -->
                             <div class="mb-4 pl-4">
                                 <table class="w-full text-[11pt]">
                                     <tr>
@@ -681,23 +683,19 @@
                                 </table>
                             </div>
 
-                            <!-- Paragraf Isi & Kualifikasi Dinamis -->
                             <div class="mb-4 text-justify">
                                 <p id="prev-surat-isi"></p>
                             </div>
 
-                            <!-- Daftar Lampiran -->
                             <div id="prev-surat-lampiran-wrapper" class="mb-4">
                                 <p class="mb-1.5">Sebagai bahan pertimbangan Bapak/Ibu, bersama surat ini turut saya lampirkan:</p>
                                 <ol id="prev-surat-lampiran-list" class="list-decimal pl-8 space-y-0.5 text-[10.5pt]"></ol>
                             </div>
 
-                            <!-- Paragraf Penutup -->
                             <div class="mb-8 text-justify">
                                 <p id="prev-surat-penutup">Demikian surat lamaran kerja ini saya sampaikan. Besar harapan saya untuk dapat diberikan kesempatan mengikuti proses lebih lanjut. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya mengucapkan terima kasih.</p>
                             </div>
 
-                            <!-- Tanda Tangan -->
                             <div class="flex justify-end pr-6">
                                 <div class="text-center min-w-[180px]">
                                     <p class="mb-16">Hormat saya,</p>
@@ -708,34 +706,27 @@
 
                         <!-- DOKUMEN 2: CV ATS-FRIENDLY (A4) -->
                         <article id="doc-cv" class="a4-paper hidden print-target-hidden text-[10pt] leading-[1.5] text-slate-900">
-                            <!-- Header CV ATS -->
                             <header class="border-b-2 border-navy-900 pb-3.5 mb-4">
                                 <h1 id="prev-cv-nama" class="text-2xl font-bold tracking-tight text-navy-900 uppercase">NAMA LENGKAP ANDA</h1>
                                 <p id="prev-cv-headline" class="text-sm font-semibold text-slate-700 mt-0.5">Headline Profesi / Posisi yang Dituju</p>
-                                <div id="prev-cv-kontak" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[9.5pt] text-slate-600 mt-2">
-                                    <!-- Diisi via JS -->
-                                </div>
+                                <div id="prev-cv-kontak" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[9.5pt] text-slate-600 mt-2"></div>
                             </header>
 
-                            <!-- Ringkasan Profesional -->
                             <section id="prev-cv-summary-section" class="mb-4">
                                 <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Ringkasan Profesional</h2>
                                 <p id="prev-cv-summary" class="text-justify text-slate-800 text-[9.8pt]"></p>
                             </section>
 
-                            <!-- Pengalaman Kerja / Magang -->
                             <section id="prev-cv-exp-section" class="mb-4">
                                 <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2.5">Pengalaman Kerja & Magang</h2>
                                 <div id="prev-cv-exp-list" class="space-y-3"></div>
                             </section>
 
-                            <!-- Pendidikan -->
                             <section id="prev-cv-edu-section" class="mb-4">
                                 <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2.5">Pendidikan</h2>
                                 <div id="prev-cv-edu-list" class="space-y-2.5"></div>
                             </section>
 
-                            <!-- Keahlian / Skills -->
                             <section id="prev-cv-skills-section">
                                 <h2 class="text-xs font-bold uppercase tracking-wider text-navy-900 border-b border-slate-300 pb-1 mb-2">Keahlian & Kompetensi</h2>
                                 <p id="prev-cv-skills" class="text-[9.8pt] text-slate-800 leading-relaxed"></p>
@@ -748,16 +739,18 @@
         </section>
     </main>
 
-    <!-- Footer Sederhana -->
+    <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500 no-print">
-        <p>LamarCepat — Seluruh data diproses secara lokal di browser Anda (aman & privat). Gunakan fitur <strong>Simpan PDF</strong> sebelum mengirim lampiran lewat Gmail.</p>
+        <p>LamarCepat — Seluruh data tersimpan secara lokal di browser Anda. Simpan file PDF lalu lampirkan saat mengirim email lamaran.</p>
     </footer>
 
     <script>
         /**
-         * STATE & KONFIGURASI APLIKASI
+         * KONFIGURASI & STATE APLIKASI
          */
-        const STORAGE_KEY = 'lamar_cepat_ats_data_v2';
+        const STORAGE_KEY = 'lamar_cepat_ats_data_v3';
+        const MIN_ZOOM = 0.40;
+        const MAX_ZOOM = 1.20;
 
         const DEFAULT_PENUTUP_TEXT = 'Demikian surat lamaran kerja ini saya sampaikan. Besar harapan saya untuk dapat diberikan kesempatan mengikuti proses lebih lanjut. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya mengucapkan terima kasih.';
 
@@ -770,7 +763,6 @@
             { id: 'att_portofolio', label: 'Dokumen Portofolio Hasil Karya', checked: false }
         ];
 
-        // State Zoom Kertas A4
         let zoomState = {
             scale: 1,
             isAutoFit: true
@@ -822,7 +814,7 @@
         };
 
         /**
-         * INISIALISASI SAAT HALAMAN DIMUAT
+         * INISIALISASI HALAMAN & EVENT LISTENER
          */
         window.addEventListener('DOMContentLoaded', () => {
             loadFromStorage();
@@ -834,13 +826,11 @@
             syncFormWithState();
             updateAllPreviews();
 
-            // Kalkulasi skala kertas A4 agar langsung pas di semua ukuran layar
             requestAnimationFrame(() => {
                 applyResponsiveZoom();
             });
         });
 
-        // Recalculate Auto Fit saat ukuran jendela berubah (desktop, tablet, mobile, rotasi layar)
         window.addEventListener('resize', () => {
             if (zoomState.isAutoFit) {
                 applyResponsiveZoom();
@@ -850,7 +840,7 @@
         });
 
         /**
-         * SISTEM ZOOM & AUTO-FIT RESPONSIF UNTUK KERTAS A4
+         * ZOOM & AUTO-FIT RESPONSIF (40% - 120%)
          */
         function getActivePaperElement() {
             return appState.activeDocView === 'cv'
@@ -858,21 +848,23 @@
                 : document.getElementById('doc-surat');
         }
 
+        function clampZoom(val) {
+            return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(val * 100) / 100));
+        }
+
         function applyResponsiveZoom() {
             const stage = document.getElementById('preview-stage');
             const paper = getActivePaperElement();
             if (!stage || !paper) return;
 
-            // Dapatkan lebar asli kertas A4 dalam pixel (~794px di 96dpi)
             const naturalWidth = paper.offsetWidth || 794;
             const availableWidth = stage.clientWidth;
 
             if (zoomState.isAutoFit) {
-                // Hitung rasio pas agar tidak pernah terpotong horizontal
-                let fitScale = availableWidth / naturalWidth;
-                // Batasi maksimal 100% (1.0) dan minimal 35% (0.35) agar tetap terbaca nyaman
-                fitScale = Math.min(1, Math.max(0.35, fitScale));
-                zoomState.scale = fitScale;
+                const rawFit = availableWidth / naturalWidth;
+                zoomState.scale = clampZoom(Math.min(1.0, rawFit));
+            } else {
+                zoomState.scale = clampZoom(zoomState.scale);
             }
 
             updateScaleBoxDimensions();
@@ -887,12 +879,12 @@
 
             const naturalWidth = paper.offsetWidth || 794;
             const naturalHeight = paper.offsetHeight || 1123;
-            const scale = zoomState.scale;
+            const scale = clampZoom(zoomState.scale);
+            zoomState.scale = scale;
 
             const scaledWidth = Math.round(naturalWidth * scale);
             const scaledHeight = Math.round(naturalHeight * scale);
 
-            // Terapkan transform scale ke kedua dokumen agar konsisten saat berpindah tab
             ['doc-surat', 'doc-cv'].forEach(docId => {
                 const el = document.getElementById(docId);
                 if (el) {
@@ -900,29 +892,22 @@
                 }
             });
 
-            // Sesuaikan ukuran container pembungkus agar tinggi & lebar pas (tidak menyisakan ruang kosong bawah)
             scaleBox.style.width = `${scaledWidth}px`;
             scaleBox.style.height = `${scaledHeight}px`;
 
-            // Jika hasil zoom lebih lebar dari kontainer (misal user zoom in ke 110%), izinkan scroll horizontal halus dari kiri
-            if (scaledWidth > stage.clientWidth) {
-                stage.style.justifyContent = 'flex-start';
-            } else {
-                stage.style.justifyContent = 'center';
-            }
+            stage.style.justifyContent = scaledWidth > stage.clientWidth ? 'flex-start' : 'center';
         }
 
         function stepZoom(delta) {
             zoomState.isAutoFit = false;
-            const nextScale = Math.min(1.3, Math.max(0.35, Math.round((zoomState.scale + delta) * 100) / 100));
-            zoomState.scale = nextScale;
+            zoomState.scale = clampZoom(zoomState.scale + delta);
             updateScaleBoxDimensions();
             updateZoomToolbarUI();
         }
 
         function setManualZoom(targetScale) {
             zoomState.isAutoFit = false;
-            zoomState.scale = targetScale;
+            zoomState.scale = clampZoom(targetScale);
             updateScaleBoxDimensions();
             updateZoomToolbarUI();
         }
@@ -930,7 +915,7 @@
         function enableAutoFit() {
             zoomState.isAutoFit = true;
             applyResponsiveZoom();
-            showToast('Ukuran preview disesuaikan otomatis dengan lebar layar.');
+            showToast('Skala kertas A4 disesuaikan otomatis dengan lebar layar.');
         }
 
         function updateZoomToolbarUI() {
@@ -951,7 +936,7 @@
         }
 
         /**
-         * PENYIMPANAN LOKAL (LocalStorage)
+         * LOCAL STORAGE PERSISTENCE
          */
         function saveToStorage() {
             try {
@@ -986,7 +971,7 @@
         }
 
         /**
-         * NAVIGASI TAB INPUT & PREVIEW DOKUMEN
+         * NAVIGASI TAB & SWITCH DOKUMEN
          */
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
@@ -1043,7 +1028,6 @@
                 btnSurat.classList.add('text-slate-600', 'hover:text-slate-900');
             }
 
-            // Perbarui dimensi container sesuai tinggi dokumen yang baru ditampilkan
             requestAnimationFrame(() => {
                 if (zoomState.isAutoFit) {
                     applyResponsiveZoom();
@@ -1055,7 +1039,7 @@
         }
 
         /**
-         * BINDING INPUT FORM STATIS
+         * BINDING INPUT FORM
          */
         function bindStaticInputs() {
             const fieldIds = [
@@ -1071,7 +1055,7 @@
                 el.addEventListener('input', (e) => {
                     appState[id] = e.target.value;
                     if (id === 'hrdEmail') {
-                        document.getElementById('gmailToQuick').value = e.target.value;
+                        document.getElementById('emailToQuick').value = e.target.value;
                     }
                     if ((id === 'posisi' || id === 'namaLengkap') && !appState.isSubjectEditedManually) {
                         generateAutoSubject();
@@ -1081,30 +1065,26 @@
                 });
             });
 
-            // Input subjek email utama
-            const emailSubjectEl = document.getElementById('emailSubject');
-            emailSubjectEl.addEventListener('input', (e) => {
+            document.getElementById('emailSubject').addEventListener('input', (e) => {
                 appState.emailSubject = e.target.value;
                 appState.isSubjectEditedManually = true;
-                document.getElementById('gmailSubjectQuick').value = e.target.value;
+                document.getElementById('emailSubjectQuick').value = e.target.value;
                 saveToStorage();
             });
 
-            // Input sinkron di kotak Gmail cepat
-            document.getElementById('gmailToQuick').addEventListener('input', (e) => {
+            document.getElementById('emailToQuick').addEventListener('input', (e) => {
                 appState.hrdEmail = e.target.value;
                 document.getElementById('hrdEmail').value = e.target.value;
                 saveToStorage();
             });
 
-            document.getElementById('gmailSubjectQuick').addEventListener('input', (e) => {
+            document.getElementById('emailSubjectQuick').addEventListener('input', (e) => {
                 appState.emailSubject = e.target.value;
                 appState.isSubjectEditedManually = true;
                 document.getElementById('emailSubject').value = e.target.value;
                 saveToStorage();
             });
 
-            // Radio gaya bahasa
             document.querySelectorAll('input[name="gayaBahasa"]').forEach(radio => {
                 radio.addEventListener('change', (e) => {
                     appState.gayaBahasa = e.target.value;
@@ -1113,7 +1093,6 @@
                 });
             });
 
-            // Enter pada input skill & lampiran
             document.getElementById('skillInput').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
                     e.preventDefault();
@@ -1145,8 +1124,8 @@
                 generateAutoSubject();
             }
 
-            document.getElementById('gmailToQuick').value = appState.hrdEmail || '';
-            document.getElementById('gmailSubjectQuick').value = appState.emailSubject || '';
+            document.getElementById('emailToQuick').value = appState.hrdEmail || '';
+            document.getElementById('emailSubjectQuick').value = appState.emailSubject || '';
 
             const radio = document.querySelector(`input[name="gayaBahasa"][value="${appState.gayaBahasa}"]`);
             if (radio) radio.checked = true;
@@ -1160,7 +1139,7 @@
             const autoSub = `Lamaran Kerja - ${pos} - ${nama}`;
             appState.emailSubject = autoSub;
             document.getElementById('emailSubject').value = autoSub;
-            document.getElementById('gmailSubjectQuick').value = autoSub;
+            document.getElementById('emailSubjectQuick').value = autoSub;
         }
 
         function resetAutoSubject() {
@@ -1187,7 +1166,7 @@
 
             appState.experiences.forEach((exp, index) => {
                 const card = document.createElement('div');
-                card.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 relative';
+                card.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5';
                 card.innerHTML = `
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-bold text-slate-500 uppercase">Pengalaman #${index + 1}</span>
@@ -1196,7 +1175,7 @@
                         ` : ''}
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <input type="text" placeholder="Jabatan / Posisi (misal: Staff Admin)" value="${escapeHtml(exp.jabatan)}"
+                        <input type="text" placeholder="Jabatan / Posisi" value="${escapeHtml(exp.jabatan)}"
                             oninput="updateExperience(${index}, 'jabatan', this.value)"
                             class="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-navy-800 outline-none">
                         <input type="text" placeholder="Nama Perusahaan / Instansi" value="${escapeHtml(exp.perusahaan)}"
@@ -1208,7 +1187,7 @@
                         <input type="text" placeholder="Lokasi (misal: Jakarta)" value="${escapeHtml(exp.lokasi)}"
                             oninput="updateExperience(${index}, 'lokasi', this.value)"
                             class="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-navy-800 outline-none">
-                        <textarea rows="3" placeholder="Tanggung jawab & pencapaian utama (gunakan baris baru untuk tiap poin)"
+                        <textarea rows="3" placeholder="Tanggung jawab & pencapaian utama (baris baru untuk tiap poin)"
                             oninput="updateExperience(${index}, 'deskripsi', this.value)"
                             class="sm:col-span-2 px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-navy-800 outline-none">${escapeHtml(exp.deskripsi)}</textarea>
                     </div>
@@ -1270,7 +1249,7 @@
                         <input type="text" placeholder="Tahun Lulus / Periode (misal: 2020 - 2024)" value="${escapeHtml(edu.periode)}"
                             oninput="updateEducation(${index}, 'periode', this.value)"
                             class="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-navy-800 outline-none">
-                        <input type="text" placeholder="IPK / Nilai (Opsional, misal: IPK 3.78/4.00)" value="${escapeHtml(edu.ipk)}"
+                        <input type="text" placeholder="IPK / Nilai (Opsional)" value="${escapeHtml(edu.ipk)}"
                             oninput="updateEducation(${index}, 'ipk', this.value)"
                             class="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-navy-800 outline-none">
                     </div>
@@ -1312,8 +1291,7 @@
             const raw = input.value.trim();
             if (!raw) return;
 
-            const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
-            parts.forEach(skill => {
+            raw.split(',').map(s => s.trim()).filter(Boolean).forEach(skill => {
                 if (!appState.skills.includes(skill)) {
                     appState.skills.push(skill);
                 }
@@ -1388,7 +1366,7 @@
         }
 
         /**
-         * PEMBENTUKAN TEKS SURAT LAMARAN & CV REAL-TIME
+         * PENYUSUNAN TEKS DOKUMEN & DRAF EMAIL RINGKAS
          */
         function formatTanggalIndonesia(dateStr) {
             if (!dateStr) return '1 Desember 2026';
@@ -1422,7 +1400,6 @@
             const checkedAttachments = appState.attachments.filter(a => a.checked).map(a => a.label);
             const jumlahLampiran = checkedAttachments.length > 0 ? `${checkedAttachments.length} (${terbilangSederhana(checkedAttachments.length)}) Berkas` : '-';
 
-            // Paragraf pembuka sesuai gaya bahasa
             let pembuka = '';
             if (appState.gayaBahasa === 'freshgrad') {
                 pembuka = `Berdasarkan informasi lowongan pekerjaan yang saya peroleh melalui ${sumber}, saya mengetahui bahwa ${perusahaan} sedang membuka kesempatan berkarier untuk posisi ${posisi}. Melalui surat ini, saya bermaksud mengajukan diri untuk mengisi posisi tersebut dengan bekal latar belakang akademik, semangat belajar tinggi, serta kesiapan untuk berkontribusi secara maksimal. Adapun data diri singkat saya adalah sebagai berikut:`;
@@ -1432,7 +1409,6 @@
                 pembuka = `Berdasarkan informasi lowongan pekerjaan yang dimuat di ${sumber}, saya mendapatkan informasi bahwa ${perusahaan} sedang membutuhkan tenaga kerja untuk posisi ${posisi}. Melalui surat lamaran ini, saya bermaksud mengajukan diri untuk melamar posisi tersebut. Berikut adalah data diri singkat saya:`;
             }
 
-            // Paragraf isi kualifikasi
             const topSkills = appState.skills.slice(0, 5).join(', ');
             const skillClause = topSkills ? ` serta memiliki kompetensi pada bidang ${topSkills}` : '';
             const customSummary = appState.ringkasanDiri.trim();
@@ -1448,7 +1424,6 @@
                 isi = `Saya merupakan pribadi yang bertanggung jawab, teliti, memiliki kemampuan komunikasi yang baik${skillClause}, serta siap bekerja sama dalam tim untuk mendukung operasional dan perkembangan ${perusahaan}.`;
             }
 
-            // Kalimat penutup yang bisa dikustomisasi atau memakai default netral
             const penutup = (appState.kalimatPenutupCustom && appState.kalimatPenutupCustom.trim())
                 ? appState.kalimatPenutupCustom.trim()
                 : DEFAULT_PENUTUP_TEXT;
@@ -1472,10 +1447,31 @@
             };
         }
 
+        /**
+         * Draf email ringkas agar aman & tidak terpotong di aplikasi email mobile
+         */
+        function generateConciseEmailBody() {
+            const s = buildSuratTexts();
+            const lines = [
+                `Yth. HRD / Bapak/Ibu Pimpinan ${s.perusahaan}`,
+                '',
+                `Dengan hormat, saya ${s.nama} mengajukan lamaran untuk posisi ${s.posisi} di ${s.perusahaan}.`,
+                '',
+                `Kontak: ${s.hp} | ${s.email} | ${s.domisili}`,
+                ...(s.porto ? [`Tautan: ${s.porto}`] : []),
+                '',
+                'Dokumen PDF (Surat Lamaran & CV) terlampir pada email ini.',
+                '',
+                s.penutup,
+                '',
+                `Hormat saya,\n${s.nama}`
+            ];
+            return lines.join('\n');
+        }
+
         function updateAllPreviews() {
             const s = buildSuratTexts();
 
-            // 1. Update Preview Surat Lamaran
             document.getElementById('prev-surat-tempat-tanggal').textContent = s.tempatTanggal;
             document.getElementById('prev-surat-posisi-head').textContent = s.posisi;
             document.getElementById('prev-surat-jumlah-lampiran').textContent = s.jumlahLampiran;
@@ -1515,7 +1511,7 @@
             document.getElementById('prev-surat-penutup').textContent = s.penutup;
             document.getElementById('prev-surat-ttd-nama').textContent = s.nama;
 
-            // 2. Update Preview CV ATS-Friendly
+            // CV ATS
             document.getElementById('prev-cv-nama').textContent = (appState.namaLengkap.trim() || 'NAMA LENGKAP ANDA').toUpperCase();
             document.getElementById('prev-cv-headline').textContent = appState.headline.trim() || appState.posisi.trim() || 'Headline Profesi / Posisi yang Dilamar';
 
@@ -1533,11 +1529,8 @@
                 kontakContainer.innerHTML = '<span>Kota Domisili</span><span class="text-slate-400">•</span><span>0812-xxxx-xxxx</span><span class="text-slate-400">•</span><span>email@domain.com</span>';
             }
 
-            // Ringkasan CV
-            const summaryText = appState.ringkasanDiri.trim() || s.isi;
-            document.getElementById('prev-cv-summary').textContent = summaryText;
+            document.getElementById('prev-cv-summary').textContent = appState.ringkasanDiri.trim() || s.isi;
 
-            // Pengalaman CV
             const expList = document.getElementById('prev-cv-exp-list');
             expList.innerHTML = '';
             const validExps = appState.experiences.filter(e => e.jabatan.trim() || e.perusahaan.trim() || e.deskripsi.trim());
@@ -1566,7 +1559,6 @@
                 });
             }
 
-            // Pendidikan CV
             const eduList = document.getElementById('prev-cv-edu-list');
             eduList.innerHTML = '';
             const validEdus = appState.educations.filter(e => e.institusi.trim() || e.jurusan.trim());
@@ -1589,7 +1581,6 @@
                 });
             }
 
-            // Keahlian CV
             const cvSkillsEl = document.getElementById('prev-cv-skills');
             if (appState.skills.length > 0) {
                 cvSkillsEl.textContent = appState.skills.join('  •  ');
@@ -1597,67 +1588,57 @@
                 cvSkillsEl.innerHTML = '<span class="text-slate-400 italic">Tambahkan keahlian (skills) Anda pada Tab 3.</span>';
             }
 
-            // 3. Update Preview Badan Email Gmail
-            document.getElementById('gmail-body-preview').textContent = generatePlainTextEmailBody();
-
-            // 4. Perbarui tinggi container A4 agar selalu akurat saat isi teks bertambah/berkurang
+            document.getElementById('email-body-preview').textContent = generateConciseEmailBody();
             updateScaleBoxDimensions();
         }
 
         /**
-         * INTEGRASI GMAIL & EKSPOR PDF
+         * PEMICU APLIKASI EMAIL (mailto:), SALIN CEPAT & CETAK PDF
          */
-        function generatePlainTextEmailBody() {
-            const s = buildSuratTexts();
-            let body = `Yth. HRD / Bapak/Ibu Pimpinan\n${s.perusahaan}\nDi Tempat\n\nDengan hormat,\n\n${s.pembuka}\n\n`;
-            body += `Nama Lengkap : ${s.nama}\n`;
-            body += `Pendidikan Terakhir : ${s.pendidikan}\n`;
-            body += `Domisili : ${s.domisili}\n`;
-            body += `Nomor HP / WhatsApp : ${s.hp}\n`;
-            body += `Email : ${s.email}\n`;
-            if (s.porto) {
-                body += `Portofolio / LinkedIn : ${s.porto}\n`;
-            }
-            body += `\n${s.isi}\n`;
-
-            if (s.checkedAttachments.length > 0) {
-                body += `\nSebagai bahan pertimbangan, bersama email ini turut saya lampirkan:\n`;
-                s.checkedAttachments.forEach((item, i) => {
-                    body += `${i + 1}. ${item}\n`;
-                });
-            }
-
-            body += `\n${s.penutup}\n\nHormat saya,\n\n${s.nama}`;
-            return body;
+        function getCurrentEmailFields() {
+            const to = (document.getElementById('emailToQuick').value || appState.hrdEmail || '').trim();
+            const subject = (document.getElementById('emailSubjectQuick').value || appState.emailSubject || '').trim();
+            const body = generateConciseEmailBody();
+            return { to, subject, body };
         }
 
-        function openGmailCompose() {
-            const to = (document.getElementById('gmailToQuick').value || appState.hrdEmail || '').trim();
-            const su = (document.getElementById('gmailSubjectQuick').value || appState.emailSubject || '').trim();
-            const body = generatePlainTextEmailBody();
-
+        function openMobileEmailApp() {
+            const { to, subject, body } = getCurrentEmailFields();
             if (!to) {
                 showToast('Masukkan alamat email tujuan HRD terlebih dahulu.', 'warning');
-                document.getElementById('gmailToQuick').focus();
+                document.getElementById('emailToQuick').focus();
                 return;
             }
 
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
-            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-            showToast('Membuka Gmail... Jangan lupa lampirkan file PDF CV Anda!');
-        }
+            const params = new URLSearchParams();
+            if (subject) params.set('subject', subject);
+            if (body) params.set('body', body);
 
-        function openDefaultMailApp() {
-            const to = (document.getElementById('gmailToQuick').value || appState.hrdEmail || '').trim();
-            const su = (document.getElementById('gmailSubjectQuick').value || appState.emailSubject || '').trim();
-            const body = generatePlainTextEmailBody();
+            const queryString = params.toString();
+            const mailtoUrl = `mailto:${encodeURIComponent(to)}${queryString ? `?${queryString}` : ''}`;
 
-            const mailtoUrl = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`;
+            showToast('Membuka aplikasi email... Jangan lupa lampirkan file PDF Surat & CV!');
             window.location.href = mailtoUrl;
         }
 
-        function copyEmailBody() {
-            const text = generatePlainTextEmailBody();
+        function openGmailWebFallback() {
+            const { to, subject, body } = getCurrentEmailFields();
+            if (!to) {
+                showToast('Masukkan alamat email tujuan HRD terlebih dahulu.', 'warning');
+                document.getElementById('emailToQuick').focus();
+                return;
+            }
+
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            showToast('Membuka Gmail Web... Jangan lupa lampirkan file PDF!');
+        }
+
+        function copyTextToClipboard(text, successMsg) {
+            if (!text) {
+                showToast('Tidak ada teks untuk disalin.', 'warning');
+                return;
+            }
             const textarea = document.createElement('textarea');
             textarea.value = text;
             textarea.style.position = 'fixed';
@@ -1666,11 +1647,21 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('Teks badan email berhasil disalin ke clipboard!');
+                showToast(successMsg);
             } catch (err) {
-                showToast('Gagal menyalin teks. Silakan salin manual.', 'warning');
+                showToast('Gagal menyalin teks. Silakan salin secara manual.', 'warning');
             }
             document.body.removeChild(textarea);
+        }
+
+        function copyEmailSubject() {
+            const { subject } = getCurrentEmailFields();
+            copyTextToClipboard(subject, 'Subjek email berhasil disalin!');
+        }
+
+        function copyEmailBody() {
+            const { body } = getCurrentEmailFields();
+            copyTextToClipboard(body, 'Isi email ringkas berhasil disalin!');
         }
 
         function printDocument(docType) {
@@ -1686,7 +1677,7 @@
         }
 
         /**
-         * CONTOH DATA DEMO & RESET
+         * CONTOH DATA & RESET
          */
         function loadSampleData() {
             appState = {
@@ -1717,7 +1708,7 @@
                         perusahaan: 'CV Karya Mandiri Sejahtera',
                         periode: 'Jan 2024 - Sekarang',
                         lokasi: 'Bandung',
-                        deskripsi: 'Mengelola korespondensi surat menyurat resmi, pengarsipan dokumen kontrak, serta jadwal rapat pimpinan.\nMenyusun rekapitulasi pengeluaran operasional dan invoice klien menggunakan Microsoft Excel dengan tingkat akurasi 99%.\nBerkoordinasi dengan tim pengadaan dan logistik untuk memastikan ketersediaan inventaris kantor tepat waktu.'
+                        deskripsi: 'Mengelola korespondensi surat menyurat resmi, pengarsipan dokumen kontrak, serta jadwal rapat pimpinan.\nMenyusun rekapitulasi pengeluaran operasional dan invoice klien menggunakan Microsoft Excel dengan tingkat akurasi 99%.'
                     },
                     {
                         id: 'exp_demo_2',
@@ -1725,7 +1716,7 @@
                         perusahaan: 'PT Mitra Solusi Indonesia',
                         periode: 'Jul 2023 - Des 2023',
                         lokasi: 'Jakarta Selatan',
-                        deskripsi: 'Membantu digitalisasi lebih dari 500 berkas administrasi ke sistem penyimpanan cloud internal.\nMenyiapkan notulensi rapat mingguan serta dokumen pendukung acara pelatihan karyawan.'
+                        deskripsi: 'Membantu digitalisasi lebih dari 500 berkas administrasi ke penyimpanan cloud internal.\nMenyiapkan notulensi rapat mingguan serta dokumen pendukung acara pelatihan karyawan.'
                     }
                 ],
                 educations: [
@@ -1734,16 +1725,15 @@
                         institusi: 'Universitas Pendidikan Indonesia (UPI)',
                         jurusan: 'S1 Manajemen Bisnis',
                         periode: '2019 - 2023',
-                        ipk: 'IPK 3.82 / 4.00 (Cum Laude)'
+                        ipk: 'IPK 3.82 / 4.00'
                     }
                 ],
                 skills: [
-                    'Microsoft Excel (VLOOKUP, Pivot Table)',
-                    'Microsoft Word & Google Workspace',
+                    'Microsoft Excel',
+                    'Google Workspace',
                     'Administrasi & Korespondensi',
                     'Pengarsipan Digital',
-                    'Manajemen Waktu',
-                    'Komunikasi Interpersonal'
+                    'Manajemen Waktu'
                 ],
                 attachments: JSON.parse(JSON.stringify(DEFAULT_ATTACHMENTS)),
                 activeDocView: appState.activeDocView || 'surat'
